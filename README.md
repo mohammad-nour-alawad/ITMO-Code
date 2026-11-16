@@ -4,7 +4,9 @@
 
 ITMO Code brings project-aware coding tools and concurrent agent teams into your editor. Work with one agent for a focused change, or let an orchestrator coordinate specialists across a larger task. Choose the providers and models, inspect what each worker is doing, and keep approvals under your control.
 
-![ITMO Code Live map with backend, frontend, and QA worker branches and recorded team messages](https://raw.githubusercontent.com/mohammad-nour-alawad/ITMO-Code/main/docs/images/agent-team-live-map-inspector.png)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mohammad-nour-alawad/ITMO-Code/main/docs/images/agent-team-live-map-inspector.png" alt="ITMO Code Live map with backend, frontend, and QA worker branches and recorded team messages" />
+</p>
 
 ## What's new in 2.0
 
@@ -55,13 +57,17 @@ The compact **Agent team** monitor shows the team's status and usage without tak
 
 **Concurrent workers**
 
-![Expanded Agent team monitor with backend, frontend, and QA workers running at the same time](https://raw.githubusercontent.com/mohammad-nour-alawad/ITMO-Code/main/docs/images/agent-team-monitor-expanded.png)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mohammad-nour-alawad/ITMO-Code/main/docs/images/agent-team-monitor-expanded.png" alt="Expanded Agent team monitor with backend, frontend, and QA workers running at the same time" />
+</p>
 
 ### Explore the Live map
 
 Open **Live map** to explore the coordinator, workers, and dependencies. Pan, zoom, or find an agent to follow how the work is organized without interrupting the task.
 
-![Live map showing a coordinator, a setup worker, and dependent backend and frontend workers](https://raw.githubusercontent.com/mohammad-nour-alawad/ITMO-Code/main/docs/images/agent-team-live-map-dependencies.png)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mohammad-nour-alawad/ITMO-Code/main/docs/images/agent-team-live-map-dependencies.png" alt="Live map showing a coordinator, a setup worker, and dependent backend and frontend workers" />
+</p>
 
 ### Inspect a worker's activity
 
@@ -69,7 +75,9 @@ Select a worker in the map to inspect its actual account and model, usage, and f
 
 Expand **Tool calls** in a worker card to inspect recorded file-tool results or terminal output. History loads on demand, so details stay available without filling the conversation.
 
-![Expanded backend worker card showing its task, elapsed time, and recorded tool calls](https://raw.githubusercontent.com/mohammad-nour-alawad/ITMO-Code/main/docs/images/agent-team-worker-activity.png)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mohammad-nour-alawad/ITMO-Code/main/docs/images/agent-team-worker-activity.png" alt="Expanded backend worker card showing its task, elapsed time, and recorded tool calls" />
+</p>
 
 ### Choose the accounts and models workers may use
 
