@@ -35,3 +35,16 @@ Sources: [Google brand/domain verification](https://developers.google.com/identi
 ## Policy maintenance
 
 Review the privacy policy whenever data flow changes. It distinguishes tokens in SecretStorage from content in task histories and AI-provider/gateway processing, and does not promise zero retention, local-only processing or automatic deletion of upstream copies. Before public distribution, the operator must confirm actual downstream processing/retention terms, required Google verification and any applicable security assessment. Website publication does not establish those facts.
+
+
+## Verification-content update — 7 December 2026
+
+The homepage now identifies **ITMO Code** in its main heading and explains both its coding purpose and optional Google-data use in public, server-rendered HTML. The privacy policy includes the actual nine-app surface, data categories and purposes, separate local authorization/history, user-selected AI API services, optional gateways, Limited Use/no generalized-model-training commitments, retention, deletion and protection limits. The homepage and terms prohibit AI-generated non-consensual intimate imagery (AI NCII).
+
+The maintainer confirms that the connector has no central maintainer-hosted archive of Google content and that users normally choose AI services using their own API accounts. This does not mean there is no local history, support correspondence, optional usage telemetry or downstream provider processing. The published policy makes these distinctions rather than promising universal zero retention or encrypted conversation history.
+
+Domain ownership, DNS/custom-domain configuration and the existing logo are intentionally unchanged. The supplied public Search Console tag remains in place. These content updates are **not** evidence that Google has accepted the domain, logo or OAuth application.
+
+Keep the OAuth app name exactly `ITMO Code`. After the separately pending ownership/logo issues are resolved, use the public homepage, `privacy.html` and `terms.html` URLs in the final submission. Wait the interval Google requested after ownership verification; do not resubmit with unresolved findings. See [Google homepage guidance](https://support.google.com/cloud/answer/13807376), [privacy guidance](https://support.google.com/cloud/answer/13806988) and [brand/name guidance](https://support.google.com/cloud/answer/13804963).
+
+Do not label arbitrary user-selected AI providers as approved processors. Their actual API settings, retention, training permissions and any gateway agreements must support Google-data use; names such as “popular providers” do not establish that fact. This policy does not certify third-party configurations.

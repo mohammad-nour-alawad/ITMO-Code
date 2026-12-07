@@ -12,6 +12,7 @@ class Document(HTMLParser):
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
         self.path, self.links, self.ids, self.tags, self.metas = path, [], set(), [], {}
+        self.text, self.headings, self.current_heading, self.canonicals = [], [], None, []
         self.feed(path.read_text())
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -23,8 +24,18 @@ class Document(HTMLParser):
         for key in ['href', 'src']:
             if key in a:
                 self.links.append(a[key])
+        if tag == 'h1': self.current_heading = []
+        if tag == 'link' and a.get('rel') == 'canonical': self.canonicals.append(a['href'])
         if tag == 'meta':
             self.metas[a.get('name', a.get('http-equiv', ''))] = a.get('content', '')
+
+    def handle_data(self, data):
+        self.text.append(data)
+        if self.current_heading is not None: self.current_heading.append(data)
+    def handle_endtag(self, tag):
+        if tag == 'h1' and self.current_heading is not None:
+            self.headings.append(''.join(self.current_heading))
+            self.current_heading = None
 
 class WebsiteChecks(unittest.TestCase):
     @classmethod
@@ -70,6 +81,55 @@ class WebsiteChecks(unittest.TestCase):
         for phrase in ['SecretStorage', 'PKCE', 'gateway/proxy', 'upstream model', 'not local-only', 'task history', 'Limited Use', 'does not delete Google account data', 'zero retention']:
             self.assertIn(phrase, p)
         self.assertIn('itmocode.support@gmail.com', (SITE/'support/index.html').read_text())
+    def test_exact_brand_is_prominent_on_public_pages(self):
+        for d in self.docs.values():
+            self.assertIn('ITMO Code', d.headings[0])
+            self.assertNotIn('noindex', d.metas.get('robots', ''))
+            self.assertEqual(len(d.canonicals), 1)
+        self.assertEqual(self.docs[(SITE/'index.html').resolve()].headings, ['ITMO Code'])
+    def test_homepage_explains_purpose_google_data_use_and_public_access(self):
+        home = ' '.join(self.docs[(SITE/'index.html').resolve()].text)
+        for phrase in ['desktop extension for Visual Studio Code', 'Google Workspace', 'own AI-provider API account',
+                       'No sign-in', 'Gmail, Calendar, Drive, Docs, Sheets, Slides, Chat, Tasks and Forms',
+                       'AI-generated non-consensual intimate imagery', 'privacy policy']:
+            self.assertIn(phrase, home)
+        for link in ['privacy.html', 'terms.html', 'workspace/']:
+            self.assertIn(link, self.docs[(SITE/'index.html').resolve()].links)
+    def test_privacy_has_actionable_data_and_ai_disclosures(self):
+        policy = ' '.join(self.docs[(SITE/'privacy.html').resolve()].text)
+        for phrase in ['own API account', 'generalized (non-personalized)', 'Limited Use',
+                       'not encrypted by SecretStorage', 'no single automatic expiry', 'support mailbox',
+                       'request/log/backup retention', 'Google Account connections', 'Uninstall',
+                       'central archive']:
+            self.assertIn(phrase, policy)
+        for section in ['collection','authorization','sharing','limited-use','retention','deletion','security','telemetry','website']:
+            self.assertIn(section, self.docs[(SITE/'privacy.html').resolve()].ids)
+    def test_current_nine_app_release_not_retired_services_or_controls(self):
+        workspace = ' '.join(self.docs[(SITE/'workspace/index.html').resolve()].text)
+        for name in ['Gmail', 'Google Calendar', 'Google Drive', 'Google Docs', 'Google Sheets',
+                     'Google Slides', 'Google Chat', 'Google Tasks', 'Google Forms']:
+            self.assertIn(name, workspace)
+        self.assertNotRegex(workspace, r'Classroom|People|Contacts|Developer Preview')
+        self.assertIn('ITMO-managed tools using the official Forms REST API', workspace)
+        self.assertIn('Google-hosted MCP', workspace)
+        self.assertIn('Uninstall', workspace)
+    def test_harmful_imagery_prohibition_is_visible_in_home_and_terms(self):
+        for name in ['index.html','terms.html']:
+            text = ' '.join(self.docs[(SITE/name).resolve()].text)
+            self.assertIn('AI-generated non-consensual intimate imagery (AI NCII)', text)
+            self.assertIn('prohibited', text)
+        self.assertIn('acceptable-use', self.docs[(SITE/'terms.html').resolve()].ids)
+    def test_all_public_contact_uses_support_address(self):
+        for d in self.docs.values():
+            for link in d.links:
+                if link.startswith('mailto:'):
+                    self.assertEqual(link, 'mailto:itmocode.support@gmail.com')
+    def test_existing_logo_and_public_verification_tag_unchanged(self):
+        import subprocess
+        original_logo = subprocess.check_output(['git', 'show', '98df459:docs/assets/mark.svg'], cwd=ROOT)
+        self.assertEqual((SITE/'assets/mark.svg').read_bytes(), original_logo)
+        home = self.docs[(SITE/'index.html').resolve()]
+        self.assertEqual(home.metas.get('google-site-verification'), 'Fr0SRIU0Z73_y8ojvKchxMY03dSVa7gCzh7HD8g0TVA')
     def test_existing_repository_content_preserved(self):
         import subprocess
         original = subprocess.check_output(['git', 'show', 'cdb745c:README.md'], cwd=ROOT)
