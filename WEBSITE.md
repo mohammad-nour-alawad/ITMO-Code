@@ -64,3 +64,20 @@ Branding downloads: [512 px PNG](https://mohammad-nour-alawad.github.io/ITMO-Cod
 [original-aspect vector](https://mohammad-nour-alawad.github.io/ITMO-Code/assets/itmo-code-logo.svg).
 Use only with appropriate permission for the branding; a matching logo does not prove
 that Google will accept the brand identity.
+
+## Verification regression check
+
+The exact submitted homepage URL serves plain HTML with both the title and main
+heading set to `ITMO Code`, and the product purpose, Google-data use, and
+acceptable-use rules are visible without visiting any login page.
+
+After each Pages deployment, run:
+
+```sh
+ITMO_SITE_CHECK_LIVE=1 python3 scripts/check-site.py -v
+```
+
+This checks all five public URLs without cookies or redirects and confirms their
+HTML matches the checked-out release. It does not check OAuth-domain ownership
+or substitute for Google's branding review. Hosting and logo are unchanged by
+this homepage/content update.

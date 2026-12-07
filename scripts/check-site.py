@@ -1,12 +1,20 @@
-"""Offline structural/link/privacy checks for the buildless GitHub Pages site."""
+"""Structural/link/privacy checks and an opt-in anonymous deployment check."""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
+from urllib.request import build_opener, HTTPRedirectHandler, Request
+import os
 import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'docs'
+SITE_URL = 'https://mohammad-nour-alawad.github.io/ITMO-Code/'
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise AssertionError(f'Unexpected HTTP {code} redirect at {req.full_url}: {newurl}')
+
 
 class Document(HTMLParser):
     def __init__(self, path):
@@ -68,7 +76,9 @@ class WebsiteChecks(unittest.TestCase):
     def test_no_executable_scripts_forms_or_remote_embeds(self):
         for d in self.docs.values():
             self.assertFalse(set(d.tags) & {'script', 'iframe', 'form', 'embed', 'object'})
+            self.assertNotIn('refresh', d.metas)
             self.assertIn("default-src 'none'", d.metas['Content-Security-Policy'])
+            self.assertIn("form-action 'none'", d.metas['Content-Security-Policy'])
             for match in re.finditer(r'<(?:img|link)\b[^>]+(?:src|href)="([^"]+)"', d.path.read_text()):
                 tag = match.group(0)
                 if 'rel="canonical"' not in tag:
@@ -86,7 +96,13 @@ class WebsiteChecks(unittest.TestCase):
             self.assertIn('ITMO Code', d.headings[0])
             self.assertNotIn('noindex', d.metas.get('robots', ''))
             self.assertEqual(len(d.canonicals), 1)
-        self.assertEqual(self.docs[(SITE/'index.html').resolve()].headings, ['ITMO Code'])
+        home = self.docs[(SITE/'index.html').resolve()]
+        self.assertEqual(home.headings, ['ITMO Code'])
+        self.assertEqual(home.canonicals, [SITE_URL])
+        self.assertIn('<title>ITMO Code</title>', home.path.read_text())
+        self.assertIn('app-purpose', home.ids)
+        self.assertIn('public-access', home.ids)
+
     def test_homepage_explains_purpose_google_data_use_and_public_access(self):
         home = ' '.join(self.docs[(SITE/'index.html').resolve()].text)
         for phrase in ['desktop extension for Visual Studio Code', 'Google Workspace', 'own AI-provider API account',
@@ -158,6 +174,18 @@ class WebsiteChecks(unittest.TestCase):
             self.assertEqual(data[12:16], b'IHDR')
             self.assertEqual(struct.unpack('>II', data[16:24]), (size,size))
             self.assertLess(len(data), 1024*1024)
+    @unittest.skipUnless(os.environ.get('ITMO_SITE_CHECK_LIVE') == '1', 'opt-in live HTTPS check')
+    def test_exact_published_urls_serve_current_html_to_anonymous_visitors(self):
+        opener = build_opener(NoRedirect())
+        for remote, local in [('', 'index.html'), ('privacy.html', 'privacy.html'),
+                              ('terms.html', 'terms.html'), ('workspace/', 'workspace/index.html'),
+                              ('support/', 'support/index.html')]:
+            with self.subTest(page=remote):
+                req = Request(SITE_URL + remote, headers={'Cache-Control': 'no-cache'})
+                with opener.open(req, timeout=20) as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertEqual(response.headers.get_content_type(), 'text/html')
+                    self.assertEqual(response.read(), (SITE/local).read_bytes())
     def test_existing_repository_content_preserved(self):
         import subprocess
         original = subprocess.check_output(['git', 'show', 'cdb745c:README.md'], cwd=ROOT)
