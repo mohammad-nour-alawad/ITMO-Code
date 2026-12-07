@@ -48,3 +48,19 @@ Domain ownership, DNS/custom-domain configuration and the existing logo are inte
 Keep the OAuth app name exactly `ITMO Code`. After the separately pending ownership/logo issues are resolved, use the public homepage, `privacy.html` and `terms.html` URLs in the final submission. Wait the interval Google requested after ownership verification; do not resubmit with unresolved findings. See [Google homepage guidance](https://support.google.com/cloud/answer/13807376), [privacy guidance](https://support.google.com/cloud/answer/13806988) and [brand/name guidance](https://support.google.com/cloud/answer/13804963).
 
 Do not label arbitrary user-selected AI providers as approved processors. Their actual API settings, retention, training permissions and any gateway agreements must support Google-data use; names such as “popular providers” do not establish that fact. This policy does not certify third-party configurations.
+
+
+## Owner-supplied logo — 7 December 2026 (subsequent update)
+
+At the owner's request, the public header and favicon now use the ITMO Code vector
+wordmark supplied after the content remediation. The previous navigation icon remains
+in the repository for history. See [asset provenance and exact variants](docs/assets/BRANDING.md).
+The earlier remediation record's “logo unchanged” statement describes that earlier step,
+not this subsequent logo update. Domain/ownership settings remain unchanged, and no
+Google Cloud logo upload or verification submission has been performed.
+
+Branding downloads: [512 px PNG](https://mohammad-nour-alawad.github.io/ITMO-Code/assets/itmo-code-oauth-512.png),
+[120 px PNG](https://mohammad-nour-alawad.github.io/ITMO-Code/assets/itmo-code-oauth-120.png),
+[original-aspect vector](https://mohammad-nour-alawad.github.io/ITMO-Code/assets/itmo-code-logo.svg).
+Use only with appropriate permission for the branding; a matching logo does not prove
+that Google will accept the brand identity.

@@ -124,12 +124,40 @@ class WebsiteChecks(unittest.TestCase):
             for link in d.links:
                 if link.startswith('mailto:'):
                     self.assertEqual(link, 'mailto:itmocode.support@gmail.com')
-    def test_existing_logo_and_public_verification_tag_unchanged(self):
+    def test_previous_icon_and_public_verification_tag_preserved(self):
         import subprocess
         original_logo = subprocess.check_output(['git', 'show', '98df459:docs/assets/mark.svg'], cwd=ROOT)
         self.assertEqual((SITE/'assets/mark.svg').read_bytes(), original_logo)
         home = self.docs[(SITE/'index.html').resolve()]
         self.assertEqual(home.metas.get('google-site-verification'), 'Fr0SRIU0Z73_y8ojvKchxMY03dSVa7gCzh7HD8g0TVA')
+    def test_owner_supplied_wordmark_is_active_and_self_contained(self):
+        import hashlib
+        import xml.etree.ElementTree as ET
+        ns = '{http://www.w3.org/2000/svg}'
+        expected = [
+            '03aecff5543911185e288678c8f87b055d3592bb7710dfb5388aa5502b8d2212',
+            '168e51aa31b756bc147224c58572c18077f254780e6879169ac9709461a6afee',
+        ]
+        for name in ['itmo-code-logo.svg','itmo-code-icon.svg']:
+            data = (SITE/'assets'/name).read_text()
+            self.assertNotRegex(data, r'<script|<foreignObject|<image|href=|url\(|<!DOCTYPE|<!ENTITY')
+            svg = ET.fromstring(data)
+            self.assertEqual(svg.tag, ns+'svg')
+            paths = list(svg.iter(ns+'path'))
+            self.assertEqual([hashlib.sha256(path.attrib['d'].encode()).hexdigest() for path in paths], expected)
+            self.assertTrue(all(path.attrib['fill'] == '#e6e6e6' for path in paths))
+        for d in self.docs.values():
+            self.assertTrue(any(link.endswith('assets/itmo-code-logo.svg') for link in d.links))
+            self.assertTrue(any(link.endswith('assets/itmo-code-icon.svg') for link in d.links))
+            self.assertIn('alt="ITMO Code"', d.path.read_text())
+    def test_branding_png_exports_are_square_and_bounded(self):
+        import struct
+        for size in [120,512]:
+            data = (SITE/'assets'/f'itmo-code-oauth-{size}.png').read_bytes()
+            self.assertEqual(data[:8], b'\x89PNG\r\n\x1a\n')
+            self.assertEqual(data[12:16], b'IHDR')
+            self.assertEqual(struct.unpack('>II', data[16:24]), (size,size))
+            self.assertLess(len(data), 1024*1024)
     def test_existing_repository_content_preserved(self):
         import subprocess
         original = subprocess.check_output(['git', 'show', 'cdb745c:README.md'], cwd=ROOT)
