@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITMO Code — How Google data is used</title>
+  <meta name="description" content="Follow Google Workspace data through ITMO Code: consent, tool calls, AI processing, safeguards, local history, and deletion.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="canonical" href="https://mohammad-nour-alawad.github.io/ITMO-Code/workspace/data-use/">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="icon" href="../../assets/itmo-code-icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="../../"><img src="../../assets/itmo-code-logo.svg" alt="ITMO Code" width="132" height="74"></a>
+    <div class="navlinks"><a href="../../">Product</a><a href="../../guide/">Docs</a><a href="../" aria-current="true">Google Workspace</a><a href="../../privacy.html">Privacy policy</a><a href="../../support/">Support</a></div>
+  </nav></header>
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <span class="eyebrow"><a href="../">Google Workspace</a></span>
+      <h1>How ITMO Code uses Google data</h1>
+      <p class="lead">What happens when you connect Google, ask the agent to do something, and later want to remove access or delete the records.</p>
+    </div>
+    <div class="reading">
+      <nav class="toc" aria-label="Guide contents"><a href="#before">Before connecting</a><a href="#example">Example request</a><a href="#choices">Permissions and approvals</a><a href="#safeguards">Connector safeguards</a><a href="#cleanup">Remove access and data</a></nav>
+      <section id="before">
+        <h2>Before connecting: check your AI route</h2>
+        <p>ITMO Code is an editor extension. This documentation does not connect to your account. Inside VS Code, choose the AI profile you intend to use, then use <strong>Plugins → Google → Connect Google</strong> if you want Google productivity tools. The browser consent screen is from Google, not this website. The extension shows a privacy link when offering a new connection.</p>
+        <p>Google consent grants access to your Google account. It does not set the retention or training preferences for a separately configured AI service. Check the actual provider, any gateway, and any worker model you allow to process your requests. Do not send Google content through a route that cannot meet Google’s data-use restrictions. Keep Google disconnected if you cannot confirm a suitable route. See <a href="../../privacy.html#sharing">who receives data</a>.</p>
+      </section>
+      <section id="example">
+        <h2>Example: summarize one Gmail conversation</h2>
+        <ol class="guide-steps">
+          <li><strong>You ask in the extension:</strong> “Summarize the mail thread about Thursday’s release. Don’t reply.” The instruction and relevant conversation context go to the AI service used by that chat.</li>
+          <li><strong>A Google tool runs:</strong> If available and permitted, the agent makes a search or read request. ITMO Code sends the request to the Google-hosted Gmail tool with your OAuth authorization. Results can contain message text, addresses, subjects and other headers returned by Google.</li>
+          <li><strong>The agent writes the summary:</strong> Relevant Google results can enter the conversation sent to the selected AI provider and any configured gateway. OAuth tokens are not part of that data path. Tool results and the generated summary can be saved in local task history.</li>
+          <li><strong>No reply is sent:</strong> Reading is not sending. A send or other write is a separate tool operation subject to granted scopes, available tools and applicable confirmations. Review recipients and content before permitting a write.</li>
+        </ol>
+        <p>Calendar, Drive and the other supported services follow the same general pattern. The <a href="../#apps">supported-app table</a> explains which use Google-hosted MCP and which capabilities use official REST APIs instead.</p>
+      </section>
+      <section id="choices">
+        <h2>What each permission controls</h2>
+        <div class="table-scroll"><table>
+          <thead><tr><th scope="col">Control</th><th scope="col">What it changes</th><th scope="col">What it does not change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Google account grant</th><td>Sets the Google permissions that ITMO Code can use for the account you connected.</td><td>Does not turn on coding features, configure a model, or enable unsupported Google operations.</td></tr>
+            <tr><th scope="row">ITMO Code tool approval</th><td>Determines when a supported call needs your local review. With MCP auto-approval on, some calls run without another ITMO prompt.</td><td>Does not broaden authorization or waive Google-required confirmations and implemented safety reviews.</td></tr>
+            <tr><th scope="row">AI profile and worker settings</th><td>Choose which AI service handles the chat and, for teams, which providers may handle worker context.</td><td>Do not grant extra Google access or guarantee downstream retention or training terms.</td></tr>
+          </tbody>
+        </table></div>
+        <p>If a permission was not granted, the unavailable scope does not become usable through a different backend. The normal connection does not request full Gmail permanent-delete permission or broad Drive write/management access.</p>
+      </section>
+      <section id="safeguards">
+        <h2>What the managed connector blocks</h2>
+        <p>Not every upstream operation is made available in ITMO Code. The connector checks tools against a reviewed set, then checks the granted scopes, tool restrictions, and known media-bearing inputs before executing calls.</p>
+        <ul>
+          <li><strong>Gmail:</strong> No forwarding tool. Known attachment, raw message, and HTML-body inputs are rejected. Sending a pre-existing draft by ID is not supported by the managed send tool because that call does not expose the content for input checks.</li>
+          <li><strong>Drive:</strong> The managed connector does not expose direct file-content downloads, copies of existing files, or binary revision uploads. Creating an empty supported document or folder is distinct from uploading an arbitrary file.</li>
+          <li><strong>Docs, Sheets and Slides:</strong> Known image and video insertion inputs and media-shaped markup are rejected. The connector does not offer slide thumbnails. Typed non-text result blocks and known media-bearing fields are omitted from the Google results passed to the agent.</li>
+        </ul>
+        <p>These are specific technical controls, not image recognition or a guarantee about arbitrary text, links, or separate third-party tools. Using Google APIs or Google data for AI-generated non-consensual intimate imagery (AI NCII) is prohibited. The agent is instructed to refuse that use and not bypass the restriction. See the <a href="../../terms.html#acceptable-use">acceptable-use policy</a> and <a href="../../support/">private reporting instructions</a>.</p>
+      </section>
+      <section id="cleanup">
+        <h2>Removing access is not deleting data</h2>
+        <ol>
+          <li>In <strong>Plugins → Google</strong>, choose <strong>Uninstall</strong> to remove this managed connection, clear local authorization, and attempt revocation. You can also remove ITMO Code from your Google Account connections.</li>
+          <li>In the extension’s task history, delete affected conversations, including any relevant worker records. Handle exports and backups separately.</li>
+          <li>For copies held by an AI provider or gateway, use its deletion process. To make a request about support records or an operator-managed route, email <a href="mailto:itmocode.support@gmail.com">itmocode.support@gmail.com</a>. Do not include passwords, tokens, or the document itself.</li>
+        </ol>
+        <p>The full <a href="../../privacy.html#deletion">privacy policy</a> explains which records each step affects and why original Gmail or Drive records remain in Google after disconnecting.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="footer"><div class="wrap">
+    <p><strong>ITMO Code</strong> · <a href="mailto:itmocode.support@gmail.com">itmocode.support@gmail.com</a></p>
+    <nav aria-label="Footer"><a href="../../privacy.html">Privacy policy</a><a href="../../terms.html">Terms of service</a><a href="../../support/">Support</a></nav>
+  </div></footer>
+</body>
+</html>

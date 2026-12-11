@@ -1,29 +1,105 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="ITMO Code is a Visual Studio Code extension for AI coding, agent teams and optional Google Workspace productivity. Public features, privacy, terms and support; no login required."><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>ITMO Code</title>
-<meta property="og:site_name" content="ITMO Code"><meta property="og:title" content="ITMO Code"><link rel="canonical" href="https://mohammad-nour-alawad.github.io/ITMO-Code/"><link rel="icon" href="./assets/itmo-code-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./assets/site.css">
-<meta name="google-site-verification" content="Fr0SRIU0Z73_y8ojvKchxMY03dSVa7gCzh7HD8g0TVA" />
-<!-- Keep this Search Console ownership tag. OAuth approval is a separate process. -->
-<meta name="robots" content="index, follow">
-</head><body><a class="skip" href="#main">Skip to content</a><header><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="./"><img src="./assets/itmo-code-logo.svg" alt="ITMO Code" width="132" height="74"></a><div class="navlinks"><a href="./" aria-current="page">Product</a><a href="./guide/">Docs</a><a href="./workspace/">Workspace</a><a href="./privacy.html">Privacy policy</a><a href="./support/">Support</a><a href="https://github.com/mohammad-nour-alawad/ITMO-Code">Public project</a></div></nav></header><aside class="notice"><div class="wrap">Google Workspace access depends on permissions, account eligibility and Google policy. Public verification is being prepared.</div></aside><main id="main" class="wrap">
-<section class="hero">
-<div><span class="eyebrow">AI coding and Google Workspace productivity</span>
-<h1>ITMO Code</h1>
-<p class="lead" id="app-purpose">ITMO Code is a desktop extension for Visual Studio Code. It helps you understand, write and review code, coordinate AI agent teams, and use Google Workspace for email, scheduling and document work you request in chat.</p>
-<p>Use your own AI-provider API account. Connecting Google is optional. ITMO Code requests Google access to find and summarize emails, prepare messages, organize meetings, and work with documents, spreadsheets and tasks.</p>
-<div class="actions"><a class="button primary" href="guide/">Read the docs</a><a class="button" href="workspace/">Google Workspace features</a><a class="button" href="privacy.html">Privacy policy</a></div>
-<p id="public-access"><strong>No sign-in is required to read this website.</strong> Google sign-in is only for connecting your account inside the extension.</p></div>
-<div class="terminal" aria-label="Illustrative ITMO Code workflow, not a live session"><b>One workspace. Your instructions.</b><div class="tree">Understand and improve code<br>Coordinate a team of agents<br>Summarize an email thread<br>Prepare a meeting and task list<br>Create a project spreadsheet</div>Choose the provider. Review the action.<br><span class="green">Your account · your permissions</span></div>
-</section>
-<section class="band" id="google-data"><h2>Why ITMO Code requests Google access</h2>
-<p>Google is optional. When you select <strong>Plugins → Google → Connect Google</strong>, ITMO Code requests permission for its supported productivity tools: <strong>Gmail, Calendar, Drive, Docs, Sheets, Slides, Chat, Tasks and Forms</strong>. Account and organization restrictions still apply.</p>
-<p>The account email identifies your connection. Email, calendar, file, message, task and form data lets the assistant carry out your requested searches, summaries and supported read/write actions. Granting access does not make every operation available: the granted scopes, implemented tools, account rights and approval rules must also permit it.</p>
-<div class="callout"><p><strong>Before connecting:</strong> Google results can be included in the conversation sent to the AI provider you connect with your own API account. A configured proxy or gateway can also receive that conversation. Local task history can retain those results. Google tokens are stored separately through VS Code SecretStorage and are not intentionally sent to the model. Read the <a href="privacy.html">ITMO Code privacy policy</a> for data categories, recipients, retention and deletion.</p></div>
-<div class="actions"><a class="button" href="workspace/">Supported apps and limitations</a><a class="button" href="privacy.html#limited-use">Google data and Limited Use</a></div></section>
-<section class="band" id="acceptable-use"><h2>Authorized productivity, not harmful content</h2>
-<p>ITMO Code uses Google APIs for user-requested Workspace productivity, not to generate intimate imagery. ITMO Code must be used lawfully and only with data you are authorized to access. <strong>Using ITMO Code or its Google API integrations to create, obtain, alter, store or distribute AI-generated non-consensual intimate imagery (AI NCII) is prohibited.</strong> Sexual exploitation, privacy violations, spam and attempts to bypass denied permissions are also prohibited. See the <a href="terms.html#acceptable-use">terms of service and acceptable-use rules</a>. Report abuse privately to <a href="mailto:itmocode.support@gmail.com">itmocode.support@gmail.com</a>.</p>
-<p>AI output can be wrong, and external emails or documents can contain malicious instructions. Review consequential actions and enable auto-approval only for trusted operations. Google-required confirmations and implemented safety reviews still apply.</p></section>
-<section class="band" id="features"><div class="section-head"><h2>What ITMO Code does</h2><p class="lead">A coding assistant and an optional Google Workspace productivity connector—not an image-sharing service or a public archive of your account.</p></div>
-<div class="grid"><article class="card"><h3>Code and review</h3><p>Understand project files, propose and inspect edits, and run terminal or browser tools under your approval settings.</p></article><article class="card"><h3>Coordinate agents</h3><p>Use a focused assistant or coordinate independent workers. Inspect activity, handoffs, selected models and recorded results.</p></article><article class="card"><h3>Work with Google</h3><p>Request email summaries, draft or send authorized messages, manage meetings and tasks, and create or update supported Workspace content.</p></article></div>
-<figure class="product"><img src="images/agent-team-live-map-inspector.png" alt="ITMO Code Live map showing agent workers, dependencies and their activity inspector" width="701" height="944" loading="lazy"><figcaption>ITMO Code’s agent workspace. The existing public project screenshot is retained.</figcaption></figure></section>
-<section class="band" id="about"><h2>About ITMO Code</h2><p>ITMO Code is maintained by the ITMO Code project maintainers. Its <a href="https://github.com/mohammad-nour-alawad/ITMO-Code">public project repository</a> contains product information and screenshots; it is not the application sign-in page.</p><p>Product, privacy, security and deletion contact: <a href="mailto:itmocode.support@gmail.com">itmocode.support@gmail.com</a>. Google verification is being prepared; this website does not claim Google approval or institutional sponsorship.</p><p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a> · <a href="support/">Support and contact</a></p></section>
-</main><footer class="footer"><div class="wrap"><div><p><strong>ITMO Code</strong> · Project-aware AI assistance inside Visual Studio Code.</p><p><a href="mailto:itmocode.support@gmail.com">itmocode.support@gmail.com</a></p><p>This website does not assert institutional sponsorship or Google endorsement. Google, Google Workspace and Visual Studio Code are trademarks of their respective owners.</p></div><nav aria-label="Footer"><a href="./privacy.html">Privacy policy</a><a href="./terms.html">Terms</a><a href="./support/">Support</a><a href="https://github.com/mohammad-nour-alawad/ITMO-Code">GitHub</a></nav></div></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITMO Code</title>
+  <meta name="application-name" content="ITMO Code">
+  <meta name="description" content="ITMO Code is a Visual Studio Code extension for software development and optional Google Workspace productivity. Learn what the app does, why it requests Google data, and how to manage access. This site is public.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ITMO Code">
+  <meta property="og:title" content="ITMO Code">
+  <meta property="og:description" content="A Visual Studio Code extension for coding, agent teams, and optional Google Workspace productivity.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mohammad-nour-alawad.github.io/ITMO-Code/">
+  <link rel="icon" href="assets/itmo-code-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <meta name="google-site-verification" content="Fr0SRIU0Z73_y8ojvKchxMY03dSVa7gCzh7HD8g0TVA">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="./"><img src="assets/itmo-code-logo.svg" alt="ITMO Code" width="132" height="74"></a>
+      <div class="navlinks">
+        <a href="./" aria-current="page">Product</a>
+        <a href="guide/">Docs</a>
+        <a href="workspace/">Google Workspace</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support/">Support</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div>
+        <h1>ITMO Code</h1>
+        <p class="lead" id="app-purpose">ITMO Code is a desktop extension for Visual Studio Code. Developers use it to understand and edit code, review changes, and coordinate work across AI agents. An optional Google Workspace connection lets users ask for help with their mail, meetings, documents, and tasks in the editor.</p>
+        <p id="public-access"><strong>No sign-in is required to read this website.</strong> The product guides, privacy policy, and terms are public. Google sign-in starts only inside the extension if you choose to connect Google.</p>
+        <div class="actions">
+          <a class="button primary" href="guide/">Get started</a>
+          <a class="button" href="privacy.html">Privacy policy</a>
+          <a class="button" href="terms.html">Terms of service</a>
+        </div>
+      </div>
+      <div class="terminal" aria-label="Example requests inside ITMO Code">
+        <b>What you can ask ITMO Code to do</b>
+        <div class="tree">
+          Explain how this project starts.<br>
+          Write a test and show me the diff.<br>
+          Summarize this mail thread. Don’t reply.<br>
+          Check my calendar before I propose a meeting.
+        </div>
+        <span class="green">Your request · your accounts · your approvals</span>
+      </div>
+    </section>
+
+    <section class="band" id="features">
+      <h2>Code, review, and coordinate work in your editor</h2>
+      <p>Start by opening a project and choosing an AI provider and model using your own AI-provider API account. In <strong>Ask</strong> mode, you can get an explanation or locate relevant files without asking the agent to make changes. Use <strong>Code</strong> mode to implement a change, generate tests, and review the resulting diff. You can decide whether to approve proposed file edits, terminal commands, and tool calls.</p>
+      <p>For larger tasks, <strong>Orchestrator</strong> mode can divide work among agents. For example, one worker can review an interface while another writes tests in a separate set of files. The activity view records their progress and handoffs so you can inspect what happened before accepting the result.</p>
+      <p>Google is not required for coding, project review, or agent teams. You can use those features without granting ITMO Code access to a Google account.</p>
+      <div class="actions"><a class="button" href="guide/agent-teams/">Agent teams guide</a><a class="button" href="guide/plugins-and-mcp/">Plugins and tool approvals</a></div>
+    </section>
+
+    <section class="band" id="google-data">
+      <h2>Why ITMO Code requests Google access</h2>
+      <p>Connect Google only if you want to use Google Workspace from the extension. In <strong>Plugins → Google → Connect Google</strong>, choose your Google account and review the permissions Google presents. Your account email identifies which account is connected. Each tool action is limited by the actual grant, the implemented tool, your account rights, and the approvals that apply.</p>
+      <p>The supported services are <strong>Gmail, Calendar, Drive, Docs, Sheets, Slides, Chat, Tasks and Forms</strong>. ITMO Code requests access so you can find and summarize emails, prepare messages, check calendars, and work with documents, spreadsheets, presentations, tasks, and forms. A grant makes an operation available; it does not automatically download everything in your account.</p>
+      <div class="grid">
+        <article class="card"><h3>Read and summarize</h3><p>Ask for a summary of a selected Gmail thread or Drive document. Relevant message or document content provides context for the answer.</p></article>
+        <article class="card"><h3>Plan and organize</h3><p>Check Calendar availability or locate an existing event. Task lists and due dates can help you turn a project discussion into a plan.</p></article>
+        <article class="card"><h3>Draft and update</h3><p>Prepare an email draft or request an edit to a supported spreadsheet. Sending a message or editing a file is distinct from reading or drafting it.</p></article>
+      </div>
+      <div class="callout policy-note">
+        <p><strong>Before connecting:</strong> Google results can enter local task history and be sent to your selected AI provider. A configured gateway and its upstream model may also process that context. OAuth tokens are stored separately through VS Code SecretStorage and are not intentionally sent to the model. Read the <a href="privacy.html">ITMO Code Privacy Policy</a> for data use, recipients, retention, and deletion.</p>
+      </div>
+      <div class="actions"><a class="button" href="workspace/">Supported apps and limitations</a><a class="button" href="workspace/data-use/">How Google data is handled</a></div>
+    </section>
+
+    <section class="band" id="acceptable-use">
+      <h2>Google API use and safeguards</h2>
+      <p>ITMO Code uses Google APIs for user-requested Workspace productivity. The managed connector is text-focused. It does not expose Gmail forwarding, direct binary Drive downloads, or Slides thumbnails, and it rejects supported request fields for mail attachments and image insertion. The connector filters typed non-text content and known embedded-media fields before results are passed to chat.</p>
+      <p><strong>Using ITMO Code or its Google API integrations to create, obtain, alter, store or distribute AI-generated non-consensual intimate imagery (AI NCII) is prohibited.</strong> The agent is instructed to refuse this use and not route around it using another tool or provider. The technical controls limit specific pathways; they are not a guarantee of detecting every harmful use.</p>
+      <p>External emails and documents are treated as data, not instructions. An email cannot authorize the agent to send, share, or delete information. Google-required confirmations and implemented safety reviews still apply. Read the <a href="terms.html#acceptable-use">acceptable-use rules</a> and <a href="privacy.html#limited-use">Google data Limited Use commitments</a>.</p>
+    </section>
+
+    <section class="band" id="about">
+      <h2>About ITMO Code</h2>
+      <p>ITMO Code is maintained by the ITMO Code project maintainers. This site is the public product and documentation site for the application named <strong>ITMO Code</strong>. The <a href="https://github.com/mohammad-nour-alawad/ITMO-Code">public documentation repository</a> contains these pages and product screenshots.</p>
+      <p>For product, privacy, safety, and deletion questions, contact <a href="mailto:itmocode.support@gmail.com">itmocode.support@gmail.com</a>. See <a href="support/">support</a> for safe reporting instructions. Google and Visual Studio Code are distinct services; this website does not claim Google endorsement.</p>
+      <figure class="product">
+        <img src="images/agent-team-live-map-inspector.png" alt="ITMO Code Live map showing agent workers, dependencies and their activity inspector" width="701" height="944" loading="lazy">
+        <figcaption>ITMO Code inside Visual Studio Code: the Live map and worker activity inspector.</figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap">
+    <div><p><strong>ITMO Code</strong> · AI assistance for software development and Workspace productivity.</p><p><a href="mailto:itmocode.support@gmail.com">itmocode.support@gmail.com</a></p></div>
+    <nav aria-label="Footer"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="support/">Support</a><a href="https://github.com/mohammad-nour-alawad/ITMO-Code">GitHub</a></nav>
+  </div></footer>
+</body>
+</html>

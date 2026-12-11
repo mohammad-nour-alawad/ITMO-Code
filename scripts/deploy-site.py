@@ -25,7 +25,8 @@ CONTENT = {".html", ".css", ".svg", ".png", ".md"}
 REQUIRED = (
     "index.html", "guide/index.html", "guide/agent-teams/index.html",
     "guide/plugins-and-mcp/index.html", "guide/troubleshooting/index.html", "workspace/index.html",
-    "privacy.html", "terms.html", "support/index.html", "assets/site.css", "assets/itmo-code-logo.svg",
+    "workspace/data-use/index.html", "privacy.html", "terms.html", "support/index.html",
+    "assets/site.css", "assets/itmo-code-logo.svg",
 )
 
 

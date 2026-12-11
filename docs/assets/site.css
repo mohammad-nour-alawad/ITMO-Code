@@ -35,3 +35,5 @@ body{font-size:16px}.table-scroll{overflow-x:auto;margin:24px 0}.table-scroll ta
   .guide-reading{padding-top:14px}
 }
 @media(max-width:460px){.guide-cards{grid-template-columns:1fr}}
+
+.policy-note{margin-top:24px}

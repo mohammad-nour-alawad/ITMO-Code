@@ -8,6 +8,7 @@ This repository contains public product information only. The existing README an
 
 - Home: <https://mohammad-nour-alawad.github.io/ITMO-Code/>
 - Workspace: <https://mohammad-nour-alawad.github.io/ITMO-Code/workspace/>
+- Google data guide: <https://mohammad-nour-alawad.github.io/ITMO-Code/workspace/data-use/>
 - Privacy: <https://mohammad-nour-alawad.github.io/ITMO-Code/privacy.html>
 - Terms: <https://mohammad-nour-alawad.github.io/ITMO-Code/terms.html>
 - Support: <https://mohammad-nour-alawad.github.io/ITMO-Code/support/>
@@ -87,3 +88,11 @@ This checks the public page URLs without cookies or redirects and confirms their
 HTML matches the checked-out release. It does not check OAuth-domain ownership
 or substitute for Google's branding review. Hosting and logo are unchanged by
 this homepage/content update.
+
+## Branding re-review evidence
+
+The exact URLs under **Public pages** are the public product and policy pages, not an OAuth consent flow or an app login. The registered product name is displayed as **ITMO Code** in the homepage heading and page metadata. The homepage explains what the extension does without a Google account, why the optional connector requests Google permissions, and where to find the full privacy policy and terms. The [Google data guide](docs/workspace/data-use/index.html) documents a real type of request, where its data travels, technical safeguards against misuse, and how to withdraw access and remove retained records.
+
+Run the anonymous verification check above against the public URLs before resubmitting. It checks exact HTTP 200 HTML responses and the deployed bytes, with no redirects, authentication challenge, or no-index header. This is evidence for a reviewer; it does not simulate Google's verifier, prove ownership, or certify every downstream provider. When ownership is resolved, wait Google's requested interval and use the exact URLs in the active branding submission. If the homepage findings recur after that, request a manual review with the public page evidence rather than repeatedly changing the product name or OAuth configuration.
+
+The website describes implemented controls and Limited Use commitments. Production approval can also depend on how the app is operated, including the terms, training restrictions, retention and security of any configured AI or gateway route. Do not claim those have been independently approved merely because the policy is public.

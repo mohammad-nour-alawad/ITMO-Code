@@ -20,6 +20,7 @@ PAGES = {
     'privacy.html': 'privacy.html',
     'terms.html': 'terms.html',
     'workspace/': 'workspace/index.html',
+    'workspace/data-use/': 'workspace/data-use/index.html',
     'support/': 'support/index.html',
 }
 
@@ -48,7 +49,7 @@ class Document(HTMLParser):
         if tag == 'h1': self.current_heading = []
         if tag == 'link' and a.get('rel') == 'canonical': self.canonicals.append(a['href'])
         if tag == 'meta':
-            self.metas[a.get('name', a.get('http-equiv', ''))] = a.get('content', '')
+            self.metas[a.get('name', a.get('property', a.get('http-equiv', '')))] = a.get('content', '')
 
     def handle_data(self, data):
         self.text.append(data)
@@ -134,6 +135,8 @@ class WebsiteChecks(unittest.TestCase):
         self.assertIn('<title>ITMO Code</title>', home.path.read_text())
         self.assertIn('app-purpose', home.ids)
         self.assertIn('public-access', home.ids)
+        for key in ('application-name', 'og:title', 'og:site_name'):
+            self.assertEqual(home.metas.get(key), 'ITMO Code')
 
     def test_homepage_explains_purpose_google_data_use_and_public_access(self):
         home = ' '.join(self.docs[(SITE/'index.html').resolve()].text)
@@ -141,7 +144,10 @@ class WebsiteChecks(unittest.TestCase):
                        'No sign-in', 'Gmail, Calendar, Drive, Docs, Sheets, Slides, Chat, Tasks and Forms',
                        'AI-generated non-consensual intimate imagery', 'privacy policy']:
             self.assertIn(phrase, home)
-        for link in ['privacy.html', 'terms.html', 'workspace/']:
+        first_words = ' '.join(home.split()[:170])
+        self.assertIn('ITMO Code is a desktop extension for Visual Studio Code', first_words)
+        self.assertIn('No sign-in is required to read this website.', first_words)
+        for link in ['privacy.html', 'terms.html', 'workspace/', 'workspace/data-use/']:
             self.assertIn(link, self.docs[(SITE/'index.html').resolve()].links)
     def test_privacy_has_actionable_data_and_ai_disclosures(self):
         policy = ' '.join(self.docs[(SITE/'privacy.html').resolve()].text)
@@ -152,6 +158,26 @@ class WebsiteChecks(unittest.TestCase):
             self.assertIn(phrase, policy)
         for section in ['collection','authorization','sharing','limited-use','retention','deletion','security','telemetry','website']:
             self.assertIn(section, self.docs[(SITE/'privacy.html').resolve()].ids)
+    def test_google_data_use_is_specific_and_easy_to_find(self):
+        privacy = self.docs[(SITE / 'privacy.html').resolve()]
+        detail = self.docs[(SITE / 'workspace/data-use/index.html').resolve()]
+        home = self.docs[(SITE / 'index.html').resolve()]
+        self.assertIn('privacy-summary', privacy.ids)
+        self.assertIn('workspace/data-use/#safeguards', privacy.links)
+        self.assertIn('workspace/data-use/', home.links)
+        self.assertIn('../../privacy.html', detail.links)
+        self.assertTrue({'before', 'example', 'choices', 'safeguards', 'cleanup'}.issubset(detail.ids))
+        for app in ('Gmail', 'Google Calendar', 'Google Drive', 'Google Docs', 'Google Sheets',
+                    'Google Slides', 'Google Chat', 'Google Tasks', 'Google Forms'):
+            self.assertIn(f'<th scope="row">{app}</th>', privacy.path.read_text())
+        self.assertIn('Example of sharing for a requested feature', privacy.path.read_text())
+        self.assertIn('to develop, improve, or train generalized (non-personalized)',
+                      privacy.path.read_text())
+        for phrase in ('Gmail forwarding', 'AI-generated non-consensual intimate imagery (AI NCII)'):
+            self.assertIn(phrase, ' '.join(home.text))
+        self.assertIn('OAuth authorization', ' '.join(detail.text))
+        self.assertIn('not image recognition', ' '.join(detail.text))
+
     def test_current_nine_app_release_not_retired_services_or_controls(self):
         workspace = ' '.join(self.docs[(SITE/'workspace/index.html').resolve()].text)
         for name in ['Gmail', 'Google Calendar', 'Google Drive', 'Google Docs', 'Google Sheets',
@@ -215,7 +241,11 @@ class WebsiteChecks(unittest.TestCase):
                 req = Request(base + remote, headers={'Cache-Control': 'no-cache'})
                 with opener.open(req, timeout=20) as response:
                     self.assertEqual(response.status, 200)
+                    self.assertEqual(response.geturl(), base + remote)
                     self.assertEqual(response.headers.get_content_type(), 'text/html')
+                    self.assertIsNone(response.headers.get('WWW-Authenticate'))
+                    self.assertIsNone(response.headers.get('Location'))
+                    self.assertNotRegex(response.headers.get('X-Robots-Tag', '').lower(), r'\b(noindex|none)\b')
                     self.assertEqual(response.read(), (SITE/local).read_bytes())
     def test_existing_repository_content_preserved(self):
         import subprocess
