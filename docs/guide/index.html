@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Configure a model, choose a mode, and complete your first task in ITMO Code.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="canonical" href="https://mohammad-nour-alawad.github.io/ITMO-Code/guide/">
+  <link rel="icon" href="../assets/itmo-code-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <title>ITMO Code — Get started</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="guide-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="../"><img src="../assets/itmo-code-logo.svg" alt="ITMO Code" width="132" height="74"></a>
+      <div class="navlinks">
+        <a href="../">Product</a><a href="../guide/" aria-current="true">Docs</a><a href="../workspace/">Workspace</a>
+        <a href="../privacy.html">Privacy policy</a><a href="../support/">Support</a>
+      </div>
+    </nav>
+  </header>
+  <div class="wrap guide-shell">
+    <nav class="guide-nav" aria-label="Documentation navigation">
+      <p class="guide-label">User guides</p>
+      <ul>
+          <li><a href="./" aria-current="page">Get started</a></li>
+          <li><a href="./agent-teams/">Agent teams</a></li>
+          <li><a href="./plugins-and-mcp/">Plugins and MCP</a></li>
+          <li><a href="./troubleshooting/">Troubleshooting</a></li>
+      </ul>
+      <p class="guide-label">Integrations</p>
+      <ul><li><a href="../workspace/">Google Workspace</a></li></ul>
+    </nav>
+    <main id="main" class="reading guide-reading">
+      <p class="guide-crumb">Docs</p>
+      <h1>ITMO Code: Get started</h1>
+      <p class="lead">Configure a model, choose a mode, and complete your first task in ITMO Code.</p>
+
+<section id="first-task">
+  <h2>Run your first task</h2>
+  <ol class="guide-steps">
+    <li><strong>Open your project.</strong> Install ITMO Code in VS Code through the distribution channel your team uses. Open the ITMO Code sidebar in the folder you want to work in.</li>
+    <li><strong>Choose a provider and model.</strong> Add or select a provider profile in ITMO Code settings. Use the model picker beside the mode selector to choose the profile and model for this chat. Enter credentials only in the appropriate provider settings, never in chat or source files.</li>
+    <li><strong>Start with Ask mode.</strong> Point to a specific folder or file and ask for an explanation before asking for changes.</li>
+  </ol>
+  <div class="guide-example"><h3>Try a read-only request</h3><p>“Explain how this project starts and which tests cover that path. Don’t edit files or run commands.”</p></div>
+</section>
+<section id="modes">
+  <h2>Choose a mode for the task</h2>
+  <ul>
+    <li><strong>Ask</strong> for explanations, investigation, or an opinion before deciding what to change.</li>
+    <li><strong>Code</strong> for an implementation, test, or fix you can review in a diff.</li>
+    <li><strong>Orchestrator</strong> for a larger task with independent pieces of work. See the <a href="agent-teams/">agent teams guide</a>.</li>
+  </ul>
+</section>
+<section id="review">
+  <h2>Review results before you move on</h2>
+  <p>For edits, inspect the diff and ask the agent to explain its changes and which checks it ran. For commands and tools, start with manual approvals; turn on auto-approval only for actions you trust.</p>
+  <div class="callout"><p>Relevant code, tool results and chat context may be sent to your selected AI provider. Check the <a href="../privacy.html">privacy policy</a> before working with confidential material.</p></div>
+</section>
+<section id="next">
+  <h2>Explore the rest of the documentation</h2>
+  <div class="guide-cards">
+    <a class="card" href="agent-teams/"><strong>Agent teams →</strong><span>Delegate tasks and review work across agents.</span></a>
+    <a class="card" href="plugins-and-mcp/"><strong>Plugins and MCP →</strong><span>Install tools and manage approvals.</span></a>
+    <a class="card" href="troubleshooting/"><strong>Troubleshooting →</strong><span>Resolve model, connection, and approval problems.</span></a>
+    <a class="card" href="../workspace/"><strong>Google Workspace →</strong><span>See available apps, data use, and permissions.</span></a>
+  </div>
+</section>
+    </main>
+  </div>
+  <footer class="footer"><div class="wrap">
+    <p><strong>ITMO Code</strong> · <a href="mailto:itmocode.support@gmail.com">itmocode.support@gmail.com</a></p>
+    <nav aria-label="Footer"><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a><a href="../support/">Support</a><a href="https://github.com/mohammad-nour-alawad/ITMO-Code">GitHub</a></nav>
+  </div></footer>
+</body>
+</html>

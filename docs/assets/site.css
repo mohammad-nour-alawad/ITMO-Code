@@ -2,3 +2,36 @@
 
 /* Plain, crawlable policy tables; scroll rather than overflow on narrow screens. */
 body{font-size:16px}.table-scroll{overflow-x:auto;margin:24px 0}.table-scroll table{border-collapse:collapse;width:100%;min-width:620px;background:var(--white)}.table-scroll th,.table-scroll td{padding:14px 16px;border:1px solid var(--line);text-align:left;vertical-align:top}.table-scroll th{background:#edf1ff;font-weight:700}.reading .toc{display:flex;flex-wrap:wrap;gap:8px 18px}.reading section{scroll-margin-top:24px}.notice{font-size:14px}.card .number{font-size:14px}.tag{font-size:14px}
+
+/* Documentation: the same static pages work at a Pages prefix or a VM root. */
+.guide-header{background:var(--white);border-bottom:1px solid var(--line)}
+.guide-header .navlinks a[aria-current]{color:var(--blue);font-weight:700}
+.guide-shell{display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:start}
+.guide-nav{position:sticky;top:24px;padding-top:38px;font-size:14px}
+.guide-label{margin:0 12px 8px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.guide-nav ul{list-style:none;padding:0;margin:0 0 25px}
+.guide-nav a{display:block;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:6px}
+.guide-nav a:hover,.guide-nav a[aria-current=page]{background:#e8efff;color:#163a9b}
+.guide-nav a[aria-current=page]{font-weight:700}
+.guide-reading{padding-top:38px;max-width:760px;overflow-wrap:anywhere}
+.guide-reading h1{font-size:clamp(36px,5vw,56px);margin:14px 0 16px}
+.guide-reading h2{margin-bottom:14px}
+.guide-crumb{font-size:14px;margin:0;color:var(--muted)}
+.guide-steps{padding-left:26px}
+.guide-steps li{padding-left:4px;margin-bottom:12px}
+.guide-example{border:1px solid var(--line);border-radius:8px;background:var(--white);padding:16px 20px;margin-block:22px}
+.guide-example h3{margin:0;font-size:16px}
+.guide-example p{margin:6px 0 0}
+.guide-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.guide-cards .card{padding:16px;text-decoration:none}
+.guide-cards .card:hover{border-color:var(--blue)}
+.guide-cards span{display:block;color:var(--muted);font-size:14px}
+.guide-figure{margin-top:24px}
+@media(max-width:760px){
+  .guide-shell{grid-template-columns:minmax(0,1fr);gap:12px}
+  .guide-nav{position:static;padding-top:18px;border-bottom:1px solid var(--line)}
+  .guide-nav ul{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+  .guide-nav a{padding:6px 10px}
+  .guide-reading{padding-top:14px}
+}
+@media(max-width:460px){.guide-cards{grid-template-columns:1fr}}

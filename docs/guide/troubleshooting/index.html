@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find what to check when models, plugins, or approval settings don’t behave as expected.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="canonical" href="https://mohammad-nour-alawad.github.io/ITMO-Code/guide/troubleshooting/">
+  <link rel="icon" href="../../assets/itmo-code-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <title>ITMO Code — Troubleshooting</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="guide-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="../../"><img src="../../assets/itmo-code-logo.svg" alt="ITMO Code" width="132" height="74"></a>
+      <div class="navlinks">
+        <a href="../../">Product</a><a href="../../guide/" aria-current="true">Docs</a><a href="../../workspace/">Workspace</a>
+        <a href="../../privacy.html">Privacy policy</a><a href="../../support/">Support</a>
+      </div>
+    </nav>
+  </header>
+  <div class="wrap guide-shell">
+    <nav class="guide-nav" aria-label="Documentation navigation">
+      <p class="guide-label">User guides</p>
+      <ul>
+          <li><a href="../">Get started</a></li>
+          <li><a href="../agent-teams/">Agent teams</a></li>
+          <li><a href="../plugins-and-mcp/">Plugins and MCP</a></li>
+          <li><a href="../troubleshooting/" aria-current="page">Troubleshooting</a></li>
+      </ul>
+      <p class="guide-label">Integrations</p>
+      <ul><li><a href="../../workspace/">Google Workspace</a></li></ul>
+    </nav>
+    <main id="main" class="reading guide-reading">
+      <p class="guide-crumb"><a href="../">Docs</a> <span aria-hidden="true">/</span> Troubleshooting</p>
+      <h1>ITMO Code: Troubleshooting</h1>
+      <p class="lead">Find what to check when models, plugins, or approval settings don’t behave as expected.</p>
+
+<section id="provider">
+  <h2>The model is missing or the provider refuses the request</h2>
+  <p>Open the model picker and confirm you selected the intended provider profile. Check the account, allowed models, and any quota or access limits shown by your provider. Use the provider settings to update credentials. For an agent team, check the worker pool as well as the orchestrator’s model.</p>
+</section>
+<section id="mcp">
+  <h2>A plugin won’t install or a server won’t connect</h2>
+  <ul>
+    <li>Read the short message on the Marketplace entry. Install the runtime it names on the host running the extension, which may be WSL, SSH, or a development container rather than your desktop.</li>
+    <li>If credentials are required, configure them in that host without putting them in a shared project file. Restart the extension host if you changed its environment.</li>
+    <li>Make sure MCP is enabled. Choose <strong>Use</strong> to retry an installed server’s connection. For manually edited configurations, check normal MCP settings.</li>
+  </ul>
+</section>
+<section id="prompts">
+  <h2>A tool still asks for approval</h2>
+  <p>Check that both the master auto-approval switch and the relevant category are enabled. For MCP, check whether you set the specific tool to ask first. A confirmation sent by the service itself is separate from ITMO Code’s approval.</p>
+</section>
+<section id="google">
+  <h2>Google is connected, but an app or action is unavailable</h2>
+  <p>Check the <a href="../../workspace/#apps">supported apps and capabilities</a>. A Google account or organization may grant only some permissions. If the plugin offers <strong>Connect Google</strong> again, use it to repair sign-in. Don’t try to bypass a permission or administrator restriction.</p>
+</section>
+<section id="support">
+  <h2>Get help</h2>
+  <p>Use <a href="../../support/">ITMO Code support</a>. Share the extension version, OS or remote-host type, the feature you were using, and short steps to reproduce it. Remove API keys, tokens and any private code or account data before sharing logs or screenshots.</p>
+</section>
+    </main>
+  </div>
+  <footer class="footer"><div class="wrap">
+    <p><strong>ITMO Code</strong> · <a href="mailto:itmocode.support@gmail.com">itmocode.support@gmail.com</a></p>
+    <nav aria-label="Footer"><a href="../../privacy.html">Privacy policy</a><a href="../../terms.html">Terms</a><a href="../../support/">Support</a><a href="https://github.com/mohammad-nour-alawad/ITMO-Code">GitHub</a></nav>
+  </div></footer>
+</body>
+</html>

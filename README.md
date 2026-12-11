@@ -4,6 +4,14 @@
 
 ITMO Code brings project-aware coding tools and concurrent agent teams into your editor. Work with one agent for a focused change, or let an orchestrator coordinate specialists across a larger task. Choose the providers and models, inspect what each worker is doing, and keep approvals under your control.
 
+## User documentation
+
+- [Get started](https://mohammad-nour-alawad.github.io/ITMO-Code/guide/) — choose a model, start a task, and review changes.
+- [Agent teams](https://mohammad-nour-alawad.github.io/ITMO-Code/guide/agent-teams/) — delegate work and track workers.
+- [Plugins and MCP](https://mohammad-nour-alawad.github.io/ITMO-Code/guide/plugins-and-mcp/) — install integrations and set tool approvals.
+- [Google Workspace](https://mohammad-nour-alawad.github.io/ITMO-Code/workspace/) — supported apps, setup, and permissions.
+- [Troubleshooting](https://mohammad-nour-alawad.github.io/ITMO-Code/guide/troubleshooting/) · [Support](https://mohammad-nour-alawad.github.io/ITMO-Code/support/) · [Privacy](https://mohammad-nour-alawad.github.io/ITMO-Code/privacy.html)
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/mohammad-nour-alawad/ITMO-Code/main/docs/images/agent-team-live-map-inspector.png" alt="ITMO Code Live map with backend, frontend, and QA worker branches and recorded team messages" />
 </p>

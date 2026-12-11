@@ -4,6 +4,8 @@ This repository contains public product information only. The existing README an
 
 ## Public pages
 
+- Docs: <https://mohammad-nour-alawad.github.io/ITMO-Code/guide/>
+
 - Home: <https://mohammad-nour-alawad.github.io/ITMO-Code/>
 - Workspace: <https://mohammad-nour-alawad.github.io/ITMO-Code/workspace/>
 - Privacy: <https://mohammad-nour-alawad.github.io/ITMO-Code/privacy.html>
@@ -19,6 +21,10 @@ python3 scripts/check-site.py -v
 ```
 
 This checks project-path links, page structure, local assets, absence of scripts/forms/remote embeds, privacy disclosures, obvious credential patterns, and preservation of the original README/screenshots. It is not a security certification or proof of Google verification.
+
+## VM staging
+
+Follow [the docs-only deployment guide](DEPLOY.md) to export a reviewed revision and preview it without exposing the repository or publishing an endpoint.
 
 ## Search Console ownership
 
@@ -77,7 +83,7 @@ After each Pages deployment, run:
 ITMO_SITE_CHECK_LIVE=1 python3 scripts/check-site.py -v
 ```
 
-This checks all five public URLs without cookies or redirects and confirms their
+This checks the public page URLs without cookies or redirects and confirms their
 HTML matches the checked-out release. It does not check OAuth-domain ownership
 or substitute for Google's branding review. Hosting and logo are unchanged by
 this homepage/content update.

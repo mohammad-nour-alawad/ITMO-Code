@@ -11,6 +11,19 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'docs'
 SITE_URL = 'https://mohammad-nour-alawad.github.io/ITMO-Code/'
 
+PAGES = {
+    '': 'index.html',
+    'guide/': 'guide/index.html',
+    'guide/agent-teams/': 'guide/agent-teams/index.html',
+    'guide/plugins-and-mcp/': 'guide/plugins-and-mcp/index.html',
+    'guide/troubleshooting/': 'guide/troubleshooting/index.html',
+    'privacy.html': 'privacy.html',
+    'terms.html': 'terms.html',
+    'workspace/': 'workspace/index.html',
+    'support/': 'support/index.html',
+}
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         raise AssertionError(f'Unexpected HTTP {code} redirect at {req.full_url}: {newurl}')
@@ -50,7 +63,7 @@ class WebsiteChecks(unittest.TestCase):
     def setUpClass(cls):
         cls.docs = {p.resolve(): Document(p) for p in SITE.rglob('*.html')}
     def test_required_pages_and_accessibility(self):
-        self.assertEqual(len(self.docs), 5)
+        self.assertEqual(set(self.docs), {(SITE / name).resolve() for name in PAGES.values()})
         for d in self.docs.values():
             text = d.path.read_text()
             self.assertIn('<html lang="en">', text)
@@ -86,6 +99,25 @@ class WebsiteChecks(unittest.TestCase):
     def test_no_credentials_or_confidential_infrastructure_in_new_html(self):
         for d in self.docs.values():
             self.assertNotRegex(d.path.read_text(), r'GOCSPX-|ya29\.|1//[A-Za-z0-9_-]{20}|AIza[A-Za-z0-9_-]{20}|https?://(?:localhost|127\.|10\.|192\.168\.)')
+    def test_guides_are_discoverable_and_link_to_the_published_docs(self):
+        self.assertIn('guide/', self.docs[(SITE / 'index.html').resolve()].links)
+        readme = (ROOT / 'README.md').read_text()
+        for url, path in PAGES.items():
+            document = self.docs[(SITE / path).resolve()]
+            self.assertEqual(document.canonicals, [SITE_URL + url])
+            if url.startswith('guide/'):
+                self.assertIn(SITE_URL + url, readme)
+                self.assertIn('aria-label="Documentation navigation"', document.path.read_text())
+
+    def test_vm_export_tree_is_static_content_only(self):
+        permitted = {'.html', '.css', '.svg', '.png', '.md'}
+        for path in SITE.rglob('*'):
+            with self.subTest(path=path):
+                self.assertFalse(path.is_symlink())
+                if path.is_file():
+                    self.assertTrue(path.suffix in permitted or path.name == '.nojekyll')
+                    self.assertTrue(path.name == '.nojekyll' or not path.name.startswith('.'))
+
     def test_privacy_discloses_implemented_data_flow_and_limitations(self):
         p = (SITE/'privacy.html').read_text()
         for phrase in ['SecretStorage', 'PKCE', 'gateway/proxy', 'upstream model', 'not local-only', 'task history', 'Limited Use', 'does not delete Google account data', 'zero retention']:
@@ -177,11 +209,10 @@ class WebsiteChecks(unittest.TestCase):
     @unittest.skipUnless(os.environ.get('ITMO_SITE_CHECK_LIVE') == '1', 'opt-in live HTTPS check')
     def test_exact_published_urls_serve_current_html_to_anonymous_visitors(self):
         opener = build_opener(NoRedirect())
-        for remote, local in [('', 'index.html'), ('privacy.html', 'privacy.html'),
-                              ('terms.html', 'terms.html'), ('workspace/', 'workspace/index.html'),
-                              ('support/', 'support/index.html')]:
+        base = os.environ.get('ITMO_SITE_BASE_URL', SITE_URL).rstrip('/') + '/'
+        for remote, local in PAGES.items():
             with self.subTest(page=remote):
-                req = Request(SITE_URL + remote, headers={'Cache-Control': 'no-cache'})
+                req = Request(base + remote, headers={'Cache-Control': 'no-cache'})
                 with opener.open(req, timeout=20) as response:
                     self.assertEqual(response.status, 200)
                     self.assertEqual(response.headers.get_content_type(), 'text/html')
@@ -189,7 +220,12 @@ class WebsiteChecks(unittest.TestCase):
     def test_existing_repository_content_preserved(self):
         import subprocess
         original = subprocess.check_output(['git', 'show', 'cdb745c:README.md'], cwd=ROOT)
-        self.assertEqual((ROOT/'README.md').read_bytes(), original)
+        readme = (ROOT / 'README.md').read_bytes()
+        without_docs_links, count = re.subn(
+            rb'^## User documentation\n\n.*?(?=^<p align="center">)', b'', readme, count=1, flags=re.MULTILINE | re.DOTALL
+        )
+        self.assertEqual(count, 1)
+        self.assertEqual(without_docs_links, original)
         for image in (SITE/'images').glob('*.png'):
             self.assertEqual(image.read_bytes(), subprocess.check_output(['git','show',f'cdb745c:{image.relative_to(ROOT)}'],cwd=ROOT))
 

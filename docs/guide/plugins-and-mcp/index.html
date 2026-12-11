@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add skills and tool servers through the Marketplace, then decide when they may act.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="canonical" href="https://mohammad-nour-alawad.github.io/ITMO-Code/guide/plugins-and-mcp/">
+  <link rel="icon" href="../../assets/itmo-code-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <title>ITMO Code — Plugins and MCP</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="guide-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="../../"><img src="../../assets/itmo-code-logo.svg" alt="ITMO Code" width="132" height="74"></a>
+      <div class="navlinks">
+        <a href="../../">Product</a><a href="../../guide/" aria-current="true">Docs</a><a href="../../workspace/">Workspace</a>
+        <a href="../../privacy.html">Privacy policy</a><a href="../../support/">Support</a>
+      </div>
+    </nav>
+  </header>
+  <div class="wrap guide-shell">
+    <nav class="guide-nav" aria-label="Documentation navigation">
+      <p class="guide-label">User guides</p>
+      <ul>
+          <li><a href="../">Get started</a></li>
+          <li><a href="../agent-teams/">Agent teams</a></li>
+          <li><a href="../plugins-and-mcp/" aria-current="page">Plugins and MCP</a></li>
+          <li><a href="../troubleshooting/">Troubleshooting</a></li>
+      </ul>
+      <p class="guide-label">Integrations</p>
+      <ul><li><a href="../../workspace/">Google Workspace</a></li></ul>
+    </nav>
+    <main id="main" class="reading guide-reading">
+      <p class="guide-crumb"><a href="../">Docs</a> <span aria-hidden="true">/</span> Plugins and MCP</p>
+      <h1>ITMO Code: Plugins and MCP</h1>
+      <p class="lead">Add skills and tool servers through the Marketplace, then decide when they may act.</p>
+
+<section id="difference">
+  <h2>Plugins versus MCP</h2>
+  <p><strong>Plugins</strong> add reusable skills or a managed connection such as Google. <strong>MCP</strong> connects ITMO Code to tools from a server, such as documentation search or a local knowledge graph.</p>
+</section>
+<section id="install">
+  <h2>Install and use</h2>
+  <ol class="guide-steps">
+    <li>Open <strong>ITMO Code: Plugins</strong>, then choose <strong>Plugins</strong> or <strong>MCP</strong>.</li>
+    <li>Choose <strong>Install</strong> to prepare the package. For a curated MCP entry, installation also tries to start the server. Missing runtimes or credentials are shown on the entry when needed.</li>
+    <li>Choose <strong>Use</strong> for a prepared skill to open an editable chat draft. A connected MCP server makes its enabled tools available to chat. <strong>Use</strong> on a disconnected catalog server retries the connection.</li>
+  </ol>
+  <p>Some services require sign-in or an API key. Use the provider’s consent flow or environment setup, not the chat box. <strong>Uninstall</strong> removes a managed entry; it does not delete content already saved with an external service.</p>
+</section>
+<section id="approvals">
+  <h2>Control tool approvals</h2>
+  <p>When the master switch and <strong>Auto-approve → MCP</strong> are on, enabled tools inherit approval without needing a separate grant. Clear the tool’s <strong>Always allow</strong> checkbox to keep asking for that tool, or disable it to block it. Required service confirmations still apply.</p>
+  <div class="callout"><p>Install only servers you trust. Local servers run with your user permissions. Even read-only tools can expose private content to the selected AI provider.</p></div>
+</section>
+<section id="connected-tools">
+  <h2>Connect Google or use Memory</h2>
+  <p>Open <strong>Plugins → Google → Connect Google</strong> to authorize Google Workspace in your browser. This is separate from auto-approval. See <a href="../../workspace/">Google Workspace setup and limits</a>.</p>
+  <p>To save selected facts across chats, install <strong>Memory</strong> in the MCP tab. It writes facts and relationships when the agent calls its tools; it does not automatically archive conversations. Keep confidential data out of the store.</p>
+</section>
+    </main>
+  </div>
+  <footer class="footer"><div class="wrap">
+    <p><strong>ITMO Code</strong> · <a href="mailto:itmocode.support@gmail.com">itmocode.support@gmail.com</a></p>
+    <nav aria-label="Footer"><a href="../../privacy.html">Privacy policy</a><a href="../../terms.html">Terms</a><a href="../../support/">Support</a><a href="https://github.com/mohammad-nour-alawad/ITMO-Code">GitHub</a></nav>
+  </div></footer>
+</body>
+</html>

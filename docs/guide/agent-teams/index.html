@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Split independent work between agents, track dependencies, and review the combined result.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="canonical" href="https://mohammad-nour-alawad.github.io/ITMO-Code/guide/agent-teams/">
+  <link rel="icon" href="../../assets/itmo-code-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <title>ITMO Code — Agent teams</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="guide-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="../../"><img src="../../assets/itmo-code-logo.svg" alt="ITMO Code" width="132" height="74"></a>
+      <div class="navlinks">
+        <a href="../../">Product</a><a href="../../guide/" aria-current="true">Docs</a><a href="../../workspace/">Workspace</a>
+        <a href="../../privacy.html">Privacy policy</a><a href="../../support/">Support</a>
+      </div>
+    </nav>
+  </header>
+  <div class="wrap guide-shell">
+    <nav class="guide-nav" aria-label="Documentation navigation">
+      <p class="guide-label">User guides</p>
+      <ul>
+          <li><a href="../">Get started</a></li>
+          <li><a href="../agent-teams/" aria-current="page">Agent teams</a></li>
+          <li><a href="../plugins-and-mcp/">Plugins and MCP</a></li>
+          <li><a href="../troubleshooting/">Troubleshooting</a></li>
+      </ul>
+      <p class="guide-label">Integrations</p>
+      <ul><li><a href="../../workspace/">Google Workspace</a></li></ul>
+    </nav>
+    <main id="main" class="reading guide-reading">
+      <p class="guide-crumb"><a href="../">Docs</a> <span aria-hidden="true">/</span> Agent teams</p>
+      <h1>ITMO Code: Agent teams</h1>
+      <p class="lead">Split independent work between agents, track dependencies, and review the combined result.</p>
+
+<section id="choose">
+  <h2>When to use a team</h2>
+  <p>Use a single agent for a focused diagnosis or a small patch. Try <strong>Orchestrator</strong> when the work can be split into independent pieces, such as a change in one component, a test fixture in another, and a review that follows both.</p>
+</section>
+<section id="launch">
+  <h2>Set up a coordinated task</h2>
+  <ol class="guide-steps">
+    <li><strong>Select Orchestrator.</strong> Choose a worker limit before you send the first message. A higher limit permits concurrent work; it does not force the agent to fill every slot.</li>
+    <li><strong>Define ownership.</strong> Tell the team which files or areas each worker owns, and which work must wait for another worker.</li>
+    <li><strong>Pick the models.</strong> In the brain menu, choose the orchestrator’s provider profile and model. Allow automatic worker selection from eligible accounts or select a worker profile and model yourself.</li>
+  </ol>
+  <div class="guide-example"><h3>Try an assignment with clear boundaries</h3><p>“Improve the settings screen. Assign one worker to the UI and one to tests. Have them agree on the expected behavior before editing, keep their files separate, and report checks and remaining issues.”</p></div>
+</section>
+<section id="monitor">
+  <h2>Monitor and review the work</h2>
+  <p>Open the <strong>Agent team</strong> monitor to see worker status, or use <strong>Live map</strong> to inspect dependencies and handoffs. Select a worker to see its model, activity, and final report. Expand tool calls if you need to inspect a particular action.</p>
+  <figure class="product guide-figure"><img src="../../images/agent-team-live-map-dependencies.png" alt="ITMO Code Live map showing agent workers and their dependencies" width="703" height="942" loading="lazy"><figcaption>Live map shows how worker tasks depend on each other.</figcaption></figure>
+  <p>Check the final diff and test results together. A finished worker report is not a substitute for checking the combined changes.</p>
+</section>
+    </main>
+  </div>
+  <footer class="footer"><div class="wrap">
+    <p><strong>ITMO Code</strong> · <a href="mailto:itmocode.support@gmail.com">itmocode.support@gmail.com</a></p>
+    <nav aria-label="Footer"><a href="../../privacy.html">Privacy policy</a><a href="../../terms.html">Terms</a><a href="../../support/">Support</a><a href="https://github.com/mohammad-nour-alawad/ITMO-Code">GitHub</a></nav>
+  </div></footer>
+</body>
+</html>
