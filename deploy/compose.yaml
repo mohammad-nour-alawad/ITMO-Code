@@ -1,0 +1,22 @@
+services:
+  docs:
+    image: nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:${ITMO_DOCS_PORT:-8080}:80"
+    volumes:
+      # Mount the parent, not the current symlink, so releases can switch live.
+      - type: bind
+        source: ${ITMO_DOCS_ROOT:?Set ITMO_DOCS_ROOT to the release root}
+        target: /srv/itmocode
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./nginx.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false

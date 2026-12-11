@@ -1,0 +1,10 @@
+[Unit]
+Description=Apply the approved ITMO Code docs release
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 "%h/itmocode-deploy-tools/scripts/deploy-site.py" sync --port 8080
+NoNewPrivileges=yes
+TimeoutStartSec=3min

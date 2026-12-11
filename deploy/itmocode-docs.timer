@@ -1,0 +1,9 @@
+[Unit]
+Description=Check the approved ITMO Code docs release
+
+[Timer]
+OnStartupSec=2min
+OnUnitInactiveSec=5min
+
+[Install]
+WantedBy=timers.target

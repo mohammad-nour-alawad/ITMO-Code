@@ -1,51 +1,52 @@
-# Stage or publish the public ITMO Code site
+# Deploy the public ITMO Code docs on a VM
 
-This repository publishes the static `docs/` tree to GitHub Pages. The **same files** can be served from the root of a VM hostname. The private extension repository, build tools, databases, and credentials are not needed.
+GitHub checks and packages `docs/`. The VM serves the released files; neither the private application repository nor GitHub Pages is needed at runtime.
 
-## 1. Stage the reviewed revision on the VM
+## Publish an approved release
 
-Sign in with a key on a verified SSH host. Run the following in a fresh directory as the site operator, not as root:
+In GitHub, go to **Actions → Docs CI and release → Run workflow** on `main` and enter a new tag, such as `docs-v1.0.0`. The workflow runs the site and deployment tests, then publishes a [GitHub Release](https://github.com/mohammad-nour-alawad/ITMO-Code/releases) with `itmocode-docs.tar.gz` and `SHA256SUMS`. Push and PR checks do not publish. Never replace an approved release's files: publish a new tag. Limit write and release access to maintainers.
 
-```bash
-git clone --branch main --single-branch https://github.com/mohammad-nour-alawad/ITMO-Code.git "$HOME/itmocode-public-docs"
-cd "$HOME/itmocode-public-docs"
+## First deployment on the VM
 
-python3 scripts/check-site.py -v
-
-revision=$(git rev-parse HEAD)
-install -d "$HOME/itmocode-site/releases"
-release=$(mktemp -d "$HOME/itmocode-site/releases/${revision:0:12}.XXXXXX")
-git archive --format=tar "$revision:docs" | tar -xf - -C "$release"
-chmod 0755 "$release"
-printf 'Staged %s in %s\n' "$revision" "$release"
-```
-
-For later releases, run `git pull --ff-only origin main` from the existing public checkout and repeat the validation and export. Use a fresh release directory. If the VM cannot reach GitHub, create an archive on a trusted machine with `git archive --format=tar.gz HEAD:docs > itmocode-docs.tar.gz`, copy that one file over verified SSH, and extract it to a new release directory on the VM. Never serve the checkout itself.
-
-## 2. Preview on the VM
-
-If Docker is approved on the VM, run the [official Nginx image](https://hub.docker.com/_/nginx) with only the staged files mounted read-only. This foreground preview binds to loopback, not a public interface:
+Use a verified SSH connection. These commands assume Python 3, Git, Docker with Compose, and outbound HTTPS to GitHub and the approved container registry. They run only the docs service and bind its origin to the VM's loopback interface.
 
 ```bash
-docker run --rm --name itmocode-docs-preview \
-  --publish 127.0.0.1:8080:80 \
-  --mount "type=bind,source=$release,target=/usr/share/nginx/html,readonly" \
-  nginx:stable-alpine
+git clone --depth 1 --branch docs-v1.0.0 \
+  https://github.com/mohammad-nour-alawad/ITMO-Code.git "$HOME/itmocode-deploy-tools"
+cd "$HOME/itmocode-deploy-tools"
+
+export ITMO_DOCS_ROOT="$HOME/itmocode-site"
+python3 scripts/deploy-site.py deploy docs-v1.0.0
+docker compose -p itmocode-docs -f deploy/compose.yaml up -d
+python3 scripts/deploy-site.py deploy docs-v1.0.0 --port 8080
 ```
 
-From another VM shell, verify the expected pages and a static asset:
+The deployer downloads only the public release assets, checks the SHA-256 digest, and stages and checks the pages before switching the web root. The final command verifies the actual NGINX responses. If 8080 is used, choose a free port with `ITMO_DOCS_PORT` and use the same value for `--port`; don't stop unrelated services.
+
+## Updates and rollback
 
 ```bash
-for path in / /guide/ /guide/agent-teams/ /guide/plugins-and-mcp/ \
-  /guide/troubleshooting/ /workspace/ /privacy.html /terms.html /support/ /assets/site.css; do
-  curl --fail --silent --show-error --output /dev/null "http://127.0.0.1:8080$path" || exit 1
-done
+python3 scripts/deploy-site.py deploy docs-v1.0.1 --port 8080
+# If needed, restore a version already deployed to this VM:
+python3 scripts/deploy-site.py rollback docs-v1.0.0 --port 8080
 ```
 
-If port 8080 is already used, pick a free port; do not stop another service. An operator can also preview without Docker using `python3 -m http.server 8080 --bind 127.0.0.1 --directory "$release"` as a temporary check, not as a public web server.
+Live smoke checks must match the release's bytes; a failed check restores the old pointer. Approve a specific version rather than following whichever release happens to be latest. After the first deployment passes, optionally install the included systemd user timer:
 
-## 3. Hand off to the web operator
+```bash
+tag=docs-v1.0.0
+approval=$(mktemp "$HOME/itmocode-site/.approval.XXXXXX")
+printf '%s\n' "$tag" > "$approval"
+mv -T "$approval" "$HOME/itmocode-site/approved-tag"
 
-- Share the revision, release directory and preview result. The operator can serve that directory with the approved web server or container and expose only the site through the managed HTTPS ingress. A proxy on a different machine cannot use the VM's loopback address: let the infrastructure team choose and restrict the upstream listener.
-- Keep the prior release. Change the production web root or container mount to the reviewed release, test the configuration, and verify public HTTP 200 responses for the homepage, docs, privacy policy and terms without a login. If something fails, point the web root or mount back to the prior release.
-- The HTML currently declares the GitHub Pages URLs as canonical. Leave those, the existing site, and Google branding settings alone until the new hostname is live and accepted as the primary site. When switching, update the canonical URLs and check the new host; Search Console and Google verification are separate.
+install -d "$HOME/.config/systemd/user"
+install -m 0644 deploy/itmocode-docs.{service,timer} "$HOME/.config/systemd/user/"
+systemctl --user daemon-reload
+systemctl --user enable --now itmocode-docs.timer
+```
+
+The timer checks only the approved tag and uses port 8080. Change the unit if you selected a different port; have the VM operator arrange user-service persistence after logout if needed. To promote another release, repeat the atomic approval-file update with its new tag. Before rolling back, pause the timer or approve the rollback tag so the timer doesn't promote the newer release again.
+
+## Public handoff
+
+The infrastructure team configures DNS and TLS at ITMO's approved public ingress. An ingress on a different machine can't reach a loopback-only origin: have the team choose and restrict the upstream listener. Verify the homepage, guides, privacy policy, and terms publicly over HTTPS before switching canonical URLs or retiring GitHub Pages. Don't change Search Console or OAuth settings during this VM deployment.
