@@ -1,0 +1,66 @@
+name: Docs CI and release
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "New release tag (for example docs-v1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0 # Site checks also compare the preserved historical assets.
+          persist-credentials: false
+      - run: |
+          python3 scripts/check-site.py -v
+          python3 -m unittest discover -s scripts -p 'test_*.py' -v
+
+  publish:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency: publish-docs-release
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Package the checked commit
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.release }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^docs-v[0-9]{1,6}\.[0-9]{1,6}\.[0-9]{1,6}$ ]]
+          if git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            echo "Release tag already exists; choose a new version."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/docs-release"
+          git archive --format=tar.gz --output "$RUNNER_TEMP/docs-release/itmocode-docs.tar.gz" "$GITHUB_SHA:docs"
+          cd "$RUNNER_TEMP/docs-release"
+          sha256sum itmocode-docs.tar.gz > SHA256SUMS
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release }}
+        run: |
+          gh release create "$RELEASE_TAG" \
+            "$RUNNER_TEMP/docs-release/itmocode-docs.tar.gz" "$RUNNER_TEMP/docs-release/SHA256SUMS" \
+            --target "$GITHUB_SHA" --title "ITMO Code docs $RELEASE_TAG" \
+            --notes "Public static docs built from commit $GITHUB_SHA. See DEPLOY.md for staging and rollback."
